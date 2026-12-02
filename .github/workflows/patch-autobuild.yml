@@ -1,0 +1,41 @@
+name: Patch AutoBuild Android activation check
+
+on:
+  push:
+    paths:
+      - "antiprime.autobuild.geode"
+      - "tools/patch_autobuild.py"
+      - ".github/workflows/patch-autobuild.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ELF parser
+        run: python -m pip install pyelftools==0.31
+      - name: Patch activation predicate
+        run: python tools/patch_autobuild.py
+      - name: Verify archive
+        run: |
+          python - <<'PY'
+          import zipfile
+          p = "antiprime.autobuild-patched.geode"
+          with zipfile.ZipFile(p) as z:
+              bad = z.testzip()
+              assert bad is None, f"Corrupt archive member: {bad}"
+              print(f"Archive OK: {len(z.namelist())} entries")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoBuild-Android-patched
+          path: antiprime.autobuild-patched.geode
+          if-no-files-found: error
+          retention-days: 14
