@@ -96,29 +96,20 @@ class $modify(AutoDecorEditorUI, EditorUI) {
         m_autoDecorPanel->addChild(title);
 
         m_autoDecorStyleLabel = CCLabelBMFont::create("", "bigFont.fnt");
-        m_autoDecorStyleLabel->setScale(0.39f);
-        m_autoDecorStyleLabel->setPosition({115.f, 139.f});
-        m_autoDecorPanel->addChild(m_autoDecorStyleLabel);
-
-        m_autoDecorTargetLabel = CCLabelBMFont::create("", "bigFont.fnt");
-        m_autoDecorTargetLabel->setScale(0.36f);
-        m_autoDecorTargetLabel->setPosition({115.f, 110.f});
-        m_autoDecorPanel->addChild(m_autoDecorTargetLabel);
-
-        m_autoDecorDensityLabel = CCLabelBMFont::create("", "bigFont.fnt");
-        m_autoDecorDensityLabel->setScale(0.36f);
-        m_autoDecorDensityLabel->setPosition({115.f, 82.f});
-        m_autoDecorPanel->addChild(m_autoDecorDensityLabel);
-
-        auto style = makeButton("< STYLE >", this, menu_selector(AutoDecorEditorUI::onNextStyle), 0.38f);
+        m_autoDecorStyleLabel->setScale(0.38f);
+        auto style = CCMenuItemSpriteExtra::create(m_autoDecorStyleLabel, this, menu_selector(AutoDecorEditorUI::onNextStyle));
         style->setPosition({115.f, 139.f});
         menu->addChild(style);
 
-        auto target = makeButton("TARGET", this, menu_selector(AutoDecorEditorUI::onToggleTarget), 0.38f);
+        m_autoDecorTargetLabel = CCLabelBMFont::create("", "bigFont.fnt");
+        m_autoDecorTargetLabel->setScale(0.38f);
+        auto target = CCMenuItemSpriteExtra::create(m_autoDecorTargetLabel, this, menu_selector(AutoDecorEditorUI::onToggleTarget));
         target->setPosition({115.f, 110.f});
         menu->addChild(target);
 
-        auto density = makeButton("DENSITY", this, menu_selector(AutoDecorEditorUI::onDensity), 0.38f);
+        m_autoDecorDensityLabel = CCLabelBMFont::create("", "bigFont.fnt");
+        m_autoDecorDensityLabel->setScale(0.38f);
+        auto density = CCMenuItemSpriteExtra::create(m_autoDecorDensityLabel, this, menu_selector(AutoDecorEditorUI::onDensity));
         density->setPosition({115.f, 82.f});
         menu->addChild(density);
 
