@@ -1,0 +1,12 @@
+{
+  "geode": "v6.0.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "tatarhost.autodecor",
+  "name": "AutoDecor",
+  "version": "v0.1.0",
+  "developer": "tatarhost",
+  "description": "25 visual color styles for selected Geometry Dash editor objects."
+}
