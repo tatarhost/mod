@@ -55,10 +55,12 @@ CCMenuItemSpriteExtra* makeButton(char const* text, CCObject* target, SEL_MenuHa
 }
 
 class $modify(AutoDecorEditorUI, EditorUI) {
-    CCLayerColor* m_autoDecorPanel = nullptr;
-    CCLabelBMFont* m_autoDecorStyleLabel = nullptr;
-    CCLabelBMFont* m_autoDecorTargetLabel = nullptr;
-    CCLabelBMFont* m_autoDecorDensityLabel = nullptr;
+    struct Fields {
+        CCLayerColor* autoDecorPanel = nullptr;
+        CCLabelBMFont* autoDecorStyleLabel = nullptr;
+        CCLabelBMFont* autoDecorTargetLabel = nullptr;
+        CCLabelBMFont* autoDecorDensityLabel = nullptr;
+    };
 
     bool init(LevelEditorLayer* layer) {
         if (!EditorUI::init(layer)) return false;
@@ -80,36 +82,36 @@ class $modify(AutoDecorEditorUI, EditorUI) {
 
     void buildPanel() {
         auto win = CCDirector::sharedDirector()->getWinSize();
-        m_autoDecorPanel = CCLayerColor::create({17, 19, 23, 238}, 230.f, 190.f);
-        m_autoDecorPanel->setID("autodecor-panel");
-        m_autoDecorPanel->setPosition({win.width - 246.f, win.height - 310.f});
-        m_autoDecorPanel->setVisible(false);
-        this->addChild(m_autoDecorPanel, 1000);
+        m_fields->autoDecorPanel = CCLayerColor::create({17, 19, 23, 238}, 230.f, 190.f);
+        m_fields->autoDecorPanel->setID("autodecor-panel");
+        m_fields->autoDecorPanel->setPosition({win.width - 246.f, win.height - 310.f});
+        m_fields->autoDecorPanel->setVisible(false);
+        this->addChild(m_fields->autoDecorPanel, 1000);
 
         auto menu = CCMenu::create();
         menu->setPosition({0.f, 0.f});
-        m_autoDecorPanel->addChild(menu);
+        m_fields->autoDecorPanel->addChild(menu);
 
         auto title = CCLabelBMFont::create("AUTO DECOR", "bigFont.fnt");
         title->setScale(0.48f);
         title->setPosition({115.f, 168.f});
-        m_autoDecorPanel->addChild(title);
+        m_fields->autoDecorPanel->addChild(title);
 
-        m_autoDecorStyleLabel = CCLabelBMFont::create("", "bigFont.fnt");
-        m_autoDecorStyleLabel->setScale(0.38f);
-        auto style = CCMenuItemSpriteExtra::create(m_autoDecorStyleLabel, this, menu_selector(AutoDecorEditorUI::onNextStyle));
+        m_fields->autoDecorStyleLabel = CCLabelBMFont::create("", "bigFont.fnt");
+        m_fields->autoDecorStyleLabel->setScale(0.38f);
+        auto style = CCMenuItemSpriteExtra::create(m_fields->autoDecorStyleLabel, this, menu_selector(AutoDecorEditorUI::onNextStyle));
         style->setPosition({115.f, 139.f});
         menu->addChild(style);
 
-        m_autoDecorTargetLabel = CCLabelBMFont::create("", "bigFont.fnt");
-        m_autoDecorTargetLabel->setScale(0.38f);
-        auto target = CCMenuItemSpriteExtra::create(m_autoDecorTargetLabel, this, menu_selector(AutoDecorEditorUI::onToggleTarget));
+        m_fields->autoDecorTargetLabel = CCLabelBMFont::create("", "bigFont.fnt");
+        m_fields->autoDecorTargetLabel->setScale(0.38f);
+        auto target = CCMenuItemSpriteExtra::create(m_fields->autoDecorTargetLabel, this, menu_selector(AutoDecorEditorUI::onToggleTarget));
         target->setPosition({115.f, 110.f});
         menu->addChild(target);
 
-        m_autoDecorDensityLabel = CCLabelBMFont::create("", "bigFont.fnt");
-        m_autoDecorDensityLabel->setScale(0.38f);
-        auto density = CCMenuItemSpriteExtra::create(m_autoDecorDensityLabel, this, menu_selector(AutoDecorEditorUI::onDensity));
+        m_fields->autoDecorDensityLabel = CCLabelBMFont::create("", "bigFont.fnt");
+        m_fields->autoDecorDensityLabel->setScale(0.38f);
+        auto density = CCMenuItemSpriteExtra::create(m_fields->autoDecorDensityLabel, this, menu_selector(AutoDecorEditorUI::onDensity));
         density->setPosition({115.f, 82.f});
         menu->addChild(density);
 
@@ -125,16 +127,16 @@ class $modify(AutoDecorEditorUI, EditorUI) {
     }
 
     void refreshPanelLabels() {
-        if (!m_autoDecorStyleLabel) return;
+        if (!m_fields->autoDecorStyleLabel) return;
         auto const& style = kStyles[g_style];
-        m_autoDecorStyleLabel->setString(fmt::format("STYLE: {}", style.name).c_str());
-        m_autoDecorTargetLabel->setString(g_wholeLevel ? "TARGET: WHOLE LEVEL" : "TARGET: SELECTION");
+        m_fields->autoDecorStyleLabel->setString(fmt::format("STYLE: {}", style.name).c_str());
+        m_fields->autoDecorTargetLabel->setString(g_wholeLevel ? "TARGET: WHOLE LEVEL" : "TARGET: SELECTION");
         char const* density = g_density == 0 ? "LOW" : (g_density == 1 ? "MEDIUM" : "HIGH");
-        m_autoDecorDensityLabel->setString(fmt::format("DENSITY: {}", density).c_str());
+        m_fields->autoDecorDensityLabel->setString(fmt::format("DENSITY: {}", density).c_str());
     }
 
     void onTogglePanel(CCObject*) {
-        if (m_autoDecorPanel) m_autoDecorPanel->setVisible(!m_autoDecorPanel->isVisible());
+        if (m_fields->autoDecorPanel) m_fields->autoDecorPanel->setVisible(!m_fields->autoDecorPanel->isVisible());
     }
 
     void onNextStyle(CCObject*) {
@@ -213,7 +215,7 @@ class $modify(AutoDecorEditorUI, EditorUI) {
                 style.name, styled, generated).c_str(),
             "OK"
         )->show();
-        m_autoDecorPanel->setVisible(false);
+        m_fields->autoDecorPanel->setVisible(false);
     }
 };
 
